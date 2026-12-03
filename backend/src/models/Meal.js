@@ -11,6 +11,7 @@ const mealSchema = new mongoose.Schema(
     quantityPublished: { type: Number, required: true, min: 1 },
     menuDate: { type: String, required: true, index: true }, // YYYY-MM-DD
     isActive: { type: Boolean, default: true },
+    isRecurring: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

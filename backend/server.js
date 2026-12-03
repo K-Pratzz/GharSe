@@ -26,7 +26,8 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 
 if (require.main === module) {
-  connectDB().then(() => {
+  connectDB().then(async () => {
+    await require('./src/utils/rollover').rollOverRecurringMeals();
     app.listen(PORT, () => console.log(`GharSe API listening on http://localhost:${PORT}`));
   });
 }

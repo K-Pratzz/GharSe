@@ -1,6 +1,7 @@
 const User = require('../models/User');
 const Meal = require('../models/Meal');
 const { asyncHandler, ApiError, ok, todayStr } = require('../utils/helpers');
+const { rollOverRecurringMeals } = require('../utils/rollover');
 
 const cookFields = 'name kitchenName bio area';
 
@@ -8,6 +9,7 @@ const cookFields = 'name kitchenName bio area';
 // query: date, q, isVeg, cook, area, maxPrice
 exports.listMeals = asyncHandler(async (req, res) => {
   const { date = todayStr(), q, isVeg, cook, area, maxPrice } = req.query;
+  await rollOverRecurringMeals();
 
   const cookFilter = { role: 'cook', isVerified: true, isActive: true };
   if (area) cookFilter.area = new RegExp(`^${area.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i');

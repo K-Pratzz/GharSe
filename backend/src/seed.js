@@ -32,6 +32,7 @@ const { todayStr } = require('./utils/helpers');
     { cook: asha._id, name: 'Chicken Curry Thali', description: 'Home-style chicken curry, 2 rotis, rice', price: 140, isVeg: false, quantityAvailable: 8, quantityPublished: 8, menuDate: d },
     { cook: meena._id, name: 'Idli Sambar (4)', description: 'Soft idlis, sambar and two chutneys', price: 60, isVeg: true, quantityAvailable: 25, quantityPublished: 25, menuDate: d },
     { cook: meena._id, name: 'Lemon Rice + Curd Rice', description: 'Tangy lemon rice with curd rice and pickle', price: 80, isVeg: true, quantityAvailable: 12, quantityPublished: 12, menuDate: d },
+    { cook: asha._id, name: 'Rajma Chawal', description: 'Slow-cooked rajma with jeera rice and salad', price: 90, isVeg: true, quantityAvailable: 15, quantityPublished: 15, menuDate: d, isRecurring: true },
   ]);
 
   await Order.create({
